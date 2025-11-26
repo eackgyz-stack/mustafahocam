@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Öğretmenler Günün Kutlu Olsun | Mustafa Taktak</title>
+    <!-- İkonlar için Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* * ==========================================
+         * CSS DEĞİŞKENLERİ & SIFIRLAMA (Apple Stili)
+         * ==========================================
+         */
+        :root {
+            --bg-color: #fbfbfd;
+            --text-primary: #1d1d1f;
+            --text-secondary: #86868b;
+            --accent-color: #0071e3; /* Klasik Premium Mavi */
+            --accent-gradient: linear-gradient(135deg, #0071e3 0%, #42a1ff 100%);
+            --glass-bg: rgba(255, 255, 255, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+            --card-radius: 24px;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); /* Apple yumuşak geçişi */
+            --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-family: var(--font-main);
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        body {
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* * ==========================================
+         * ARAÇLAR & ANİMASYONLAR
+         * ==========================================
+         */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        .text-gradient {
+            background: linear-gradient(45deg, #1d1d1f, #434344);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 980px;
+            font-weight: 500;
+            font-size: 17px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--text-primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Kaydırma Animasyonları */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* * ==========================================
+         * NAVİGASYON
+         * ==========================================
+         */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 0;
+            z-index: 1000;
+            background: rgba(251, 251, 253, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            color: var(--text-primary);
+            opacity: 0.8;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            opacity: 1;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--text-primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        /* * ==========================================
+         * HERO (GİRİŞ) BÖLÜMÜ
+         * ==========================================
+         */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Hareketli Soyut Arka Plan */
+        .hero-bg {
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: radial-gradient(circle at 50% 50%, rgba(0,113,227,0.1), transparent 60%),
+                        radial-gradient(circle at 80% 20%, rgba(255,165,0,0.1), transparent 50%);
+            z-index: -1;
+            animation: gradientMove 20s ease infinite alternate;
+        }
+
+        @keyframes gradientMove {
+            0% { transform: translate(-10%, -10%); }
+            100% { transform: translate(10%, 10%); }
+        }
+
+        .hero-content h1 {
+            font-size: clamp(40px, 8vw, 80px);
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #1d1d1f 0%, #434344 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: clamp(18px, 4vw, 24px);
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Yüzen Parallax Elementler */
+        .floating-icon {
+            position: absolute;
+            font-size: 40px;
+            color: rgba(0, 113, 227, 0.2);
+            animation: float 6s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        .f-1 { top: 20%; left: 10%; animation-delay: 0s; }
+        .f-2 { top: 70%; right: 15%; animation-delay: 2s; font-size: 60px; }
+        .f-3 { top: 30%; right: 10%; animation-delay: 4s; }
+        .f-4 { bottom: 20%; left: 20%; animation-delay: 1s; font-size: 30px; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        /* * ==========================================
+         * ÖZELLİKLER (Glassmorphism)
+         * ==========================================
+         */
+        .features {
+            background: white;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-header h2 {
+            font-size: 48px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            margin-bottom: 10px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 40px;
+            border-radius: var(--card-radius);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        /* * ==========================================
+         * GALERİ (Masonry)
+         * ==========================================
+         */
+        .gallery {
+            background: var(--bg-color);
+        }
+
+        .masonry-grid {
+            column-count: 3;
+            column-gap: 24px;
+        }
+
+        .gallery-item {
+            break-inside: avoid;
+            margin-bottom: 24px;
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            border-radius: 16px;
+            transition: transform 0.6s ease;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery-overlay span {
+            color: white;
+            font-weight: 600;
+            transform: translateY(20px);
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-item:hover .gallery-overlay span {
+            transform: translateY(0);
+        }
+
+        /* Lightbox (Tam ekran resim) */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 2000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox img {
+            max-height: 90vh;
+            max-width: 90vw;
+            border-radius: 8px;
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
+        }
+
+        .close-lightbox {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+        }
+
+        /* * ==========================================
+         * REFERANSLAR (Görüşler)
+         * ==========================================
+         */
+        .testimonials {
+            background: #fff;
+            text-align: center;
+        }
+
+        .carousel-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            padding: 40px 0;
+        }
+
+        .testimonial-card {
+            display: none;
+            animation: fadeEffect 0.6s;
+        }
+
+        .testimonial-card.active {
+            display: block;
+        }
+
+        @keyframes fadeEffect {
+            from {opacity: 0; transform: translateY(10px);} 
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        .quote-icon {
+            font-size: 40px;
+            color: #d2d2d7;
+            margin-bottom: 24px;
+        }
+
+        .testimonial-text {
+            font-size: 24px;
+            line-height: 1.4;
+            font-weight: 500;
+            margin-bottom: 30px;
+        }
+
+        .student-info img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            object-fit: cover;
+        }
+
+        .student-name {
+            font-weight: 600;
+            font-size: 17px;
+        }
+
+        .dots {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            background: #d2d2d7;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .dot.active {
+            background: var(--text-primary);
+            transform: scale(1.2);
+        }
+
+        /* * ==========================================
+         * İLETİŞİM FORMU
+         * ==========================================
+         */
+        .contact {
+            background: var(--bg-color);
+        }
+
+        .contact-wrapper {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 50px;
+            border-radius: var(--card-radius);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            position: relative;
+            margin-bottom: 24px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid #d2d2d7;
+            border-radius: 12px;
+            font-size: 17px;
+            font-family: inherit;
+            outline: none;
+            background: transparent;
+            transition: var(--transition);
+        }
+
+        .form-input:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.1);
+        }
+
+        .form-label {
+            position: absolute;
+            left: 16px;
+            top: 18px;
+            color: var(--text-secondary);
+            font-size: 17px;
+            pointer-events: none;
+            transition: var(--transition);
+            background: white;
+            padding: 0 4px;
+        }
+
+        /* Yüzen etiket (Floating label) mantığı */
+        .form-input:focus ~ .form-label,
+        .form-input:not(:placeholder-shown) ~ .form-label {
+            top: -10px;
+            left: 12px;
+            font-size: 13px;
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        .form-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--accent-gradient);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .form-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        #form-message {
+            margin-top: 20px;
+            text-align: center;
+            font-weight: 500;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .success-msg { color: #28cd41; }
+
+        /* * ==========================================
+         * FOOTER (ALT BİLGİ)
+         * ==========================================
+         */
+        footer {
+            background: #1d1d1f;
+            color: #f5f5f7;
+            padding: 60px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #d2d2d7;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background: var(--accent-color);
+            transform: translateY(-3px);
+            box-shadow: 0 0 15px var(--accent-color);
+        }
+
+        .copyright {
+            text-align: center;
+            font-size: 12px;
+            color: #86868b;
+        }
+
+        /* * ==========================================
+         * RESPONSIVE TASARIM (MOBİL UYUMLULUK)
+         * ==========================================
+         */
+        @media (max-width: 768px) {
+            .navbar { padding: 15px 0; }
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background: white;
+                flex-direction: column;
+                padding: 40px;
+                box-shadow: -10px 0 20px rgba(0,0,0,0.05);
+                transition: 0.4s ease;
+            }
+
+            .nav-links.active { right: 0; }
+            .hamburger { display: block; }
+            
+            .hero-content h1 { font-size: 42px; }
+            
+            .masonry-grid { column-count: 1; }
+            
+            .section-header h2 { font-size: 32px; }
+            .contact-wrapper { padding: 30px; }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .masonry-grid { column-count: 2; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigasyon (Menü) -->
+    <nav class="navbar">
+        <div class="container nav-content">
+            <div class="logo">Mustafa Taktak</div>
+            <ul class="nav-links">
+                <li><a href="#hero">Ana Sayfa</a></li>
+                <li><a href="#features">Nitelikler</a></li>
+                <li><a href="#gallery">Anılar</a></li>
+                <li><a href="#testimonials">Dilekler</a></li>
+                <li><a href="#contact">İletişim</a></li>
+            </ul>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero (Giriş) Bölümü -->
+    <section id="hero" class="hero">
+        <div class="hero-bg"></div>
+        
+        <!-- Yüzen Elementler -->
+        <i class="fas fa-book-open floating-icon f-1"></i>
+        <i class="fas fa-lightbulb floating-icon f-2"></i>
+        <i class="fas fa-graduation-cap floating-icon f-3"></i>
+        <i class="fas fa-pencil-alt floating-icon f-4"></i>
+
+        <div class="container hero-content reveal">
+            <h1>Öğretmenler Gününüz<br>Kutlu Olsun,<br>Mustafa Hocamm!</h1>
+            <p>Bize ilham verdiğiniz, yol gösterdiğiniz ve sonsuza dek büyüyecek bilgi tohumlarını ektiğiniz için teşekkür ederiz. </p>
+            <a href="#features" class="btn btn-primary">Keşfetmeye Başla</a>
+        </div>
+    </section>
+
+    <!-- Özellikler / Nitelikler -->
+    <section id="features" class="features section-padding">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Neden Özelsiniz?</h2>
+                <p>Sizi olağanüstü bir eğitimci yapan değerler</p>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card reveal">
+                    <i class="fas fa-heart feature-icon"></i>
+                    <h3>Sonsuz Özveri</h3>
+                    <p>Öğrenci başarısına olan bağlılığınız sınıf duvarlarının ötesine geçiyor. Sadece dersleri değil, hayatı da öğretiyorsunuz.</p>
+                </div>
+                <div class="feature-card reveal">
+                    <i class="fas fa-brain feature-icon"></i>
+                    <h3>Derin Bilgi</h3>
+                    <p>Cevaplanan her soruyla yeni merak kapıları açıyorsunuz. Karmaşık konuları basitleştirerek öğrettiğiniz için teşekkürler.</p>
+                </div>
+                <div class="feature-card reveal">
+                    <i class="fas fa-rocket feature-icon"></i>
+                    <h3>Saf İlham</h3>
+                    <p>Daha büyük hayaller kurmamız ve daha çok çalışmamız için bize ilham veriyorsunuz. Gelecekteki başarılarımızın mimarısınız.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeri / Vitrin -->
+    <section id="gallery" class="gallery section-padding">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Anılar ve Anlar</h2>
+                <p>Değer verdiğimiz anlardan </p>
+            </div>
+
+            <div class="masonry-grid">
+                <!-- Temsili resimler -->
+                <div class="gallery-item reveal">
+                    <img src="https://r.resimlink.com/jE9K1n2iSJ7.png" alt="Kütüphane">
+                    <div class="gallery-overlay"><span>Biz</span></div>
+                </div>
+                <div class="gallery-item reveal">
+                    <img src="https://r.resimlink.com/Syu9iFc.jpg" alt="Öğrenciler">
+                    <div class="gallery-overlay"><span>Sınıfımız</span></div>
+                </div>
+                <div class="gallery-item reveal">
+                    <img src="https://r.resimlink.com/juC9z.png" alt="Yazı Yazmak">
+                    <div class="gallery-overlay"><span>Korkulu Rüyamız</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Referanslar / Görüşler -->
+    <section id="testimonials" class="testimonials section-padding">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Öğrencilerden Mesajlar</h2>
+                <p>Mustafa Taktak için minnet mesajları</p>
+            </div>
+
+            <div class="carousel-container reveal">
+                <i class="fas fa-quote-left quote-icon"></i>
+                
+                <div class="testimonial-card active" data-index="0">
+                    <p class="testimonial-text">"Ah, sevgili öğretmenim… Tıpkı kusursuz bir denklem gibi, sınıfa her girişinizde tüm kaosu sıfıra indiriyor, düzeni yeniden kuruyorsunuz.
+Bilginiz öyle büyülü ki, en karmakarışık sorular bile, irfanınızın ışığında düzenli bir fonksiyona dönüşüyor.
+Ve bugün… Öğretmenler Günü’nde, tüm sorunlar tek bir sonuca varıyor."</p>
+                    <div class="student-info">
+                        <img src="https://ui-avatars.com/api/?name=Ramazan+A&background=0D8ABC&color=fff" alt="Öğrenci">
+                        <div class="student-name">Ramazan</div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card" data-index="1">
+                    <p class="testimonial-text">"Matematik nefretimden beni kurtararak bana matematiği sevdirdiğiniz için teşekkür ederim."</p>
+                    <div class="student-info">
+                        <img src="https://ui-avatars.com/api/?name=Berra+A&background=random&color=fff" alt="Öğrenci">
+                        <div class="student-name">Berra.A</div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card" data-index="2">
+                    <p class="testimonial-text">"Matematik bir evrense sizde bize bu evrende yol gosteren yıldızsınız"</p>
+                    <div class="student-info">
+                        <img src="https://ui-avatars.com/api/?name=İrem+S&background=333&color=fff" alt="Öğrenci">
+                        <div class="student-name">İrem.S</div>
+                    </div>
+                </div>
+
+                <div class="dots">
+                    <div class="dot active" onclick="showSlide(0)"></div>
+                    <div class="dot" onclick="showSlide(1)"></div>
+                    <div class="dot" onclick="showSlide(2)"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- İletişim Formu -->
+    <section id="contact" class="contact section-padding">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Mesaj Gönder</h2>
+                <p>Mustafa Hocamıza kişisel bir not yazın</p>
+            </div>
+
+            <div class="contact-wrapper reveal">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <input type="text" class="form-input" id="name" placeholder=" " required>
+                        <label class="form-label" for="name">Adınız</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" class="form-input" id="email" placeholder=" " required>
+                        <label class="form-label" for="email">E-posta Adresi</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" class="form-input" id="message" placeholder=" " required style="padding-bottom: 50px;">
+                        <label class="form-label" for="message">Mesajınız</label>
+                    </div>
+                    <button type="submit" class="form-btn">Mesajı Gönder</button>
+                </form>
+                <div id="form-message"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Alt Bilgi) -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Mustafa Taktak</h4>
+                    <p style="color: #86868b; font-size: 14px; line-height: 1.6;">Geleceği her bir öğrenciyle ilmek ilmek dokuyan bir eğitimciyi kutluyoruz.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Hızlı Bağlantılar</h4>
+                    <ul class="footer-links">
+                        <li><a href="#hero">Ana Sayfa</a></li>
+                        <li><a href="#features">Hakkında</a></li>
+                        <li><a href="#gallery">Galeri</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Bağlan</h4>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 Mustafa Taktak'a Saygı.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox">
+        <span class="close-lightbox">&times;</span>
+        <img id="lightbox-img" src="" alt="Tam Ekran">
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobil Menü Aç/Kapa
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        const links = document.querySelectorAll('.nav-links li');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            hamburger.querySelector('i').classList.toggle('fa-bars');
+            hamburger.querySelector('i').classList.toggle('fa-times');
+        });
+
+        // Linke tıklayınca menüyü kapat
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                hamburger.querySelector('i').classList.add('fa-bars');
+                hamburger.querySelector('i').classList.remove('fa-times');
+            });
+        });
+
+        // Kaydırma Animasyonu (Intersection Observer)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Görüşler (Testimonial) Slider Mantığı
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.testimonial-card');
+        const dots = document.querySelectorAll('.dot');
+
+        function showSlide(n) {
+            // Hepsini sıfırla
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            // Yeniyi aktif et
+            currentSlide = n;
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+
+        // 5 saniyede bir otomatik geçiş
+        setInterval(() => {
+            let next = (currentSlide + 1) % slides.length;
+            showSlide(next);
+        }, 5000);
+
+        // Lightbox Mantığı
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const closeBtn = document.querySelector('.close-lightbox');
+        const galleryItems = document.querySelectorAll('.gallery-item img');
+
+        galleryItems.forEach(img => {
+            img.addEventListener('click', () => {
+                lightboxImg.src = img.src;
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden'; // Kaydırmayı durdur
+            });
+        });
+
+        const closeLightbox = () => {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto'; // Kaydırmayı devam ettir
+        };
+
+        closeBtn.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+
+        // İletişim Formu Doğrulama
+        const form = document.getElementById('contactForm');
+        const msgDiv = document.getElementById('form-message');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Basit görsel doğrulama mantığı
+            const btn = form.querySelector('button');
+            const originalText = btn.innerText;
+            
+            btn.innerText = 'Gönderiliyor...';
+            btn.style.opacity = '0.7';
+
+            // API çağrısını simüle et
+            setTimeout(() => {
+                btn.innerText = 'Mesaj Gönderildi!';
+                btn.style.background = '#28cd41'; // Apple Yeşili
+                btn.style.opacity = '1';
+                
+                msgDiv.innerText = "Teşekkürler! Mesajınız Mustafa Hocamıza iletildi.";
+                msgDiv.className = 'success-msg';
+                msgDiv.style.opacity = '1';
+                
+                form.reset();
+
+                // 3 saniye sonra butonu sıfırla
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.style.background = ''; // CSS değişkenine dön
+                }, 3000);
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
